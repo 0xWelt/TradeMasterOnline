@@ -125,10 +125,10 @@ MVP 阶段奖励恒为 0。环境仅负责状态转移和撮合逻辑，奖励�
 
 ```python
 # TradingEnv.__init__
-self.books: dict[str, OrderBook]       # {B_p}
-self.prices: dict[str, float]          # {π_s}，最新成交价
-self.holdings: dict[str, dict[str, float]]   # {h_i}
-self._pair_by_id: dict[str, Any]       # pair_id -> pair 映射，用于跨交易对资金检查
+self.books: dict[str, OrderBook]  # {B_p}
+self.prices: dict[str, float]  # {π_s}，最新成交价
+self.holdings: dict[str, dict[str, float]]  # {h_i}
+self._pair_by_id: dict[str, Any]  # pair_id -> pair 映射，用于跨交易对资金检查
 ```
 
 - `OrderBook` 维护每个交易对的完整买卖队列（`_bids`、`_asks`、`_orders` 索引）
@@ -167,10 +167,10 @@ self._pair_by_id: dict[str, Any]       # pair_id -> pair 映射，用于跨交�
 
 ```python
 {
-    "asset_id": 0,      # 交易对索引（离散）
-    "side": 1,          # 0=不动作, 1=买入(base), 2=卖出(base)（离散）
-    "price": 50123.5,   # 限价（连续 float）
-    "quantity": 0.05,   # 数量（连续 float）
+    'asset_id': 0,  # 交易对索引（离散）
+    'side': 1,  # 0=不动作, 1=买入(base), 2=卖出(base)（离散）
+    'price': 50123.5,  # 限价（连续 float）
+    'quantity': 0.05,  # 数量（连续 float）
 }
 ```
 
@@ -199,25 +199,25 @@ self._pair_by_id: dict[str, Any]       # pair_id -> pair 映射，用于跨交�
 ```python
 def step(self, action: dict | None) -> None:
     # 1. 解析动作
-    pair = self._pair_list[action["asset_id"]]
-    side = Side(action["side"])
-    price = action["price"]
-    qty = action["quantity"]
+    pair = self._pair_list[action['asset_id']]
+    side = Side(action['side'])
+    price = action['price']
+    qty = action['quantity']
 
     if side is Side.HOLD:
         return
 
     # 2. Filter 校验（参考 Binance PRICE_FILTER / LOT_SIZE / MIN_NOTIONAL）
     if price % pair.tick_size != 0:
-        return   # 价格不符合步长
+        return  # 价格不符合步长
     if qty % pair.step_size != 0:
-        return   # 数量不符合步长
+        return  # 数量不符合步长
     if price * qty < pair.min_notional:
-        return   # 名义价值过低
+        return  # 名义价值过低
 
     # 3. 下单前合法性检查（全局资金冻结扣除，不预扣手续费）
     if not self._can_place_order(agent, pair, side, price, qty):
-        return   # 余额不足，拒绝下单
+        return  # 余额不足，拒绝下单
 
     # 4. 创建限价订单（默认 GTC）
     order = Order(..., side, price, qty, time_in_force=TimeInForce.GTC)
@@ -346,7 +346,7 @@ env:
 ### 4.2 环境创建
 
 ```python
-env = TradingEnv.from_config("config.yaml")
+env = TradingEnv.from_config('config.yaml')
 ```
 
 `from_config` 解析 YAML，按第 3 节描述初始化 `books`、`prices`、`holdings`。

@@ -38,8 +38,7 @@ for agent in env.agent_iter():
 
     # 自定义奖励：持仓市值变化
     equity = sum(
-        env.holdings[agent].get(sym, 0.0) * env.prices.get(sym, 0.0)
-        for sym in env._asset_symbols
+        env.holdings[agent].get(sym, 0.0) * env.prices.get(sym, 0.0) for sym in env._asset_symbols
     )
     custom_reward = equity - prev_equity[agent]
 
@@ -66,9 +65,7 @@ pairs:
 创建 `Order` 时传入 `stp_mode` 字段覆盖默认值：
 
 ```python
-order = Order(
-    ..., stp_mode='expire_both'
-)
+order = Order(..., stp_mode='expire_both')
 trades = book.place_order(order, stp_mode='expire_both')
 ```
 
@@ -93,8 +90,8 @@ trades = book.place_order(order, stp_mode='expire_both')
 ```python
 class Order(BaseModel):
     ...
-    trigger_price: float | None = None   # 触发价格
-    order_type: str = 'LIMIT'            # LIMIT / STOP_LOSS / TAKE_PROFIT
+    trigger_price: float | None = None  # 触发价格
+    order_type: str = 'LIMIT'  # LIMIT / STOP_LOSS / TAKE_PROFIT
 ```
 
 在 `TradingEnv.step()` 或独立的 `_process_conditional_orders()` 中，每轮检查条件单触发条件（如最新成交价突破 `trigger_price`），触发后转为普通限价单进入订单簿。
@@ -164,12 +161,14 @@ def observe(self, agent: AgentId) -> dict[str, Any]:
     for book in self.books.values():
         for order in book.orders.values():
             if order.agent_id == agent:
-                my_orders.append({
-                    'pair_id': order.pair_id,
-                    'side': order.side.value,
-                    'price': order.price,
-                    'quantity': order.quantity,
-                })
+                my_orders.append(
+                    {
+                        'pair_id': order.pair_id,
+                        'side': order.side.value,
+                        'price': order.price,
+                        'quantity': order.quantity,
+                    }
+                )
     obs['my_orders'] = my_orders
     return obs
 ```
@@ -202,12 +201,14 @@ def observe(self, agent):
 当前动作空间为 `spaces.Dict`：
 
 ```python
-act_space = spaces.Dict({
-    'asset_id': spaces.Discrete(n_pairs),
-    'side': spaces.Discrete(3),
-    'price': spaces.Box(low=0, high=np.inf, shape=(), dtype=np.float64),
-    'quantity': spaces.Box(low=0, high=np.inf, shape=(), dtype=np.float64),
-})
+act_space = spaces.Dict(
+    {
+        'asset_id': spaces.Discrete(n_pairs),
+        'side': spaces.Discrete(3),
+        'price': spaces.Box(low=0, high=np.inf, shape=(), dtype=np.float64),
+        'quantity': spaces.Box(low=0, high=np.inf, shape=(), dtype=np.float64),
+    }
+)
 ```
 
 ### 支持多笔订单
@@ -215,14 +216,18 @@ act_space = spaces.Dict({
 将动作空间改为每个交易对一个动作：
 
 ```python
-act_space = spaces.Dict({
-    pair.id: spaces.Dict({
-        'side': spaces.Discrete(3),
-        'price': spaces.Box(...),
-        'quantity': spaces.Box(...),
-    })
-    for pair in self._pair_list
-})
+act_space = spaces.Dict(
+    {
+        pair.id: spaces.Dict(
+            {
+                'side': spaces.Discrete(3),
+                'price': spaces.Box(...),
+                'quantity': spaces.Box(...),
+            }
+        )
+        for pair in self._pair_list
+    }
+)
 ```
 
 然后在 `step()` 中遍历所有交易对，依次处理每笔非 HOLD 订单。注意这会改变 AEC 语义（一个 step 可能产生多笔订单），需确保训练算法兼容。
@@ -232,13 +237,15 @@ act_space = spaces.Dict({
 增加 `cancel_order_id` 字段：
 
 ```python
-act_space = spaces.Dict({
-    'asset_id': spaces.Discrete(n_pairs),
-    'side': spaces.Discrete(3),
-    'price': spaces.Box(...),
-    'quantity': spaces.Box(...),
-    'cancel_order_id': spaces.Text(100),   # 要撤销的订单 ID，空字符串表示不撤单
-})
+act_space = spaces.Dict(
+    {
+        'asset_id': spaces.Discrete(n_pairs),
+        'side': spaces.Discrete(3),
+        'price': spaces.Box(...),
+        'quantity': spaces.Box(...),
+        'cancel_order_id': spaces.Text(100),  # 要撤销的订单 ID，空字符串表示不撤单
+    }
+)
 ```
 
 在 `step()` 中先执行撤单，再执行新订单。

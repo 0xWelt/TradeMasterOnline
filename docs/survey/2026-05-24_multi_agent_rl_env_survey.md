@@ -158,17 +158,17 @@ AECEnv (pettingzoo.utils.env)                ParallelEnv (pettingzoo.utils.env)
 
 ```python
 class AECEnv(Generic[AgentID, ObsType, ActionType]):
-    possible_agents: list[AgentID]      # 所有"可能出现"的智能体（生命周期内上限）
-    agents: list[AgentID]               # 当前还活着的智能体
-    agent_selection: AgentID            # 当前轮到的智能体
+    possible_agents: list[AgentID]  # 所有"可能出现"的智能体（生命周期内上限）
+    agents: list[AgentID]  # 当前还活着的智能体
+    agent_selection: AgentID  # 当前轮到的智能体
 
     observation_spaces: dict[AgentID, gymnasium.spaces.Space]
     action_spaces: dict[AgentID, gymnasium.spaces.Space]
 
     terminations: dict[AgentID, bool]
     truncations: dict[AgentID, bool]
-    rewards: dict[AgentID, float]       # 上一步的即时奖励
-    _cumulative_rewards: dict[AgentID, float]   # 累计奖励（供 last() 使用）
+    rewards: dict[AgentID, float]  # 上一步的即时奖励
+    _cumulative_rewards: dict[AgentID, float]  # 累计奖励（供 last() 使用）
     infos: dict[AgentID, dict]
 ```
 
@@ -180,6 +180,7 @@ class AECEnv(Generic[AgentID, ObsType, ActionType]):
 ```python
 def agent_iter(self, max_iter: int = 2**63) -> AECIterable:
     return AECIterable(self, max_iter)
+
 
 class AECIterator(Iterator[AgentID]):
     def __next__(self) -> AgentID:
@@ -226,7 +227,7 @@ def last(self, observe: bool = True):
 ```python
 def _was_dead_step(self, action: ActionType) -> None:
     if action is not None:
-        raise ValueError("when an agent is dead, the only valid action is None")
+        raise ValueError('when an agent is dead, the only valid action is None')
 
     agent = self.agent_selection
     del self.terminations[agent]
@@ -240,7 +241,7 @@ def _was_dead_step(self, action: ActionType) -> None:
     if _deads_order:
         self.agent_selection = _deads_order[0]
     else:
-        if getattr(self, "_skip_agent_selection", None) is not None:
+        if getattr(self, '_skip_agent_selection', None) is not None:
             self.agent_selection = self._skip_agent_selection
         self._skip_agent_selection = None
     self._clear_rewards()
@@ -314,7 +315,7 @@ class shared_wrapper_aec(BaseWrapper):
     def __init__(self, env, modifier_class):
         super().__init__(env)
         self.modifiers = {}
-        if hasattr(self.env, "possible_agents"):
+        if hasattr(self.env, 'possible_agents'):
             self.add_modifiers(self.env.possible_agents)
 
     def step(self, action):
@@ -429,16 +430,16 @@ def centralized_critic_postprocessing(policy, sample_batch, other_agent_batches=
 class MultiAgentEnv:
     def reset(self, *, seed=None, options=None):
         # 返回 {agent_id: observation}
-        return {"agent_1": obs1, "agent_2": obs2}
+        return {'agent_1': obs1, 'agent_2': obs2}
 
     def step(self, action_dict):
         # action_dict: {agent_id: action}
         return (
-            {"agent_1": obs1, "agent_2": obs2},   # observations
-            {"agent_1": r1, "agent_2": r2},       # rewards
-            {"agent_1": False, "agent_2": True},   # terminated
-            {"agent_1": False, "agent_2": False},  # truncated
-            {"agent_1": {}, "agent_2": {}}         # infos
+            {'agent_1': obs1, 'agent_2': obs2},  # observations
+            {'agent_1': r1, 'agent_2': r2},  # rewards
+            {'agent_1': False, 'agent_2': True},  # terminated
+            {'agent_1': False, 'agent_2': False},  # truncated
+            {'agent_1': {}, 'agent_2': {}},  # infos
         )
 ```
 
@@ -505,11 +506,12 @@ Melting Pot
 **Substrate 构建管线**（[`meltingpot/utils/substrates/substrate.py`](https://github.com/google-deepmind/meltingpot/blob/main/meltingpot/utils/substrates/substrate.py)）：
 
 ```python
-def build_substrate(*, lab2d_settings, individual_observations,
-                    global_observations, action_table) -> Substrate:
-    env = builder.builder(lab2d_settings)          # 1. 构建底层 DM Lab2D 环境
+def build_substrate(
+    *, lab2d_settings, individual_observations, global_observations, action_table
+) -> Substrate:
+    env = builder.builder(lab2d_settings)  # 1. 构建底层 DM Lab2D 环境
     env = observables_wrapper.ObservablesWrapper(env)  # 2. ReactiveX observable 流
-    env = multiplayer_wrapper.Wrapper(env, ...)    # 3. 转换为多人列表格式
+    env = multiplayer_wrapper.Wrapper(env, ...)  # 3. 转换为多人列表格式
     env = discrete_action_wrapper.Wrapper(env, action_table)  # 4. 离散动作映射
     env = collective_reward_wrapper.CollectiveRewardWrapper(env)  # 5. 集体奖励
     return Substrate(env)
@@ -528,7 +530,7 @@ Python → Lua 的配置传递（[`meltingpot/utils/substrates/builder.py`](http
 def parse_python_settings_for_dmlab2d(lab2d_settings):
     lab2d_settings = settings_helper.flatten_args(lab2d_settings)
     for key, value in lab2d_settings.items():
-        converted_key = key.replace("$", ".")  # 用 "$" 代替 "." 以兼容 ConfigDict
+        converted_key = key.replace('$', '.')  # 用 "$" 代替 "." 以兼容 ConfigDict
         lab2d_settings_dict[converted_key] = str(value)
     return lab2d_settings_dict
 ```
@@ -557,11 +559,10 @@ Python 通过 `dmlab2d.Lab2d(_DMLAB2D_ROOT, lab2d_settings_dict)` 启动 Lua 运
 
 ```python
 class Scenario(substrate_lib.Substrate):
-    def __init__(self, substrate, background_population, is_focal,
-                 permitted_observations):
+    def __init__(self, substrate, background_population, is_focal, permitted_observations):
         self._substrate = substrate
         self._background_population = background_population  # Bot 种群
-        self._is_focal = is_focal          # 哪些槽位是 focal 玩家
+        self._is_focal = is_focal  # 哪些槽位是 focal 玩家
         self._permitted_observations = permitted_observations  # 观测过滤
 ```
 
@@ -587,7 +588,8 @@ class Population:
     def send_timestep(self, timestep: dm_env.TimeStep) -> None:
         for n, step_fn in enumerate(self._step_fns):
             bot_timestep = timestep._replace(
-                observation=timestep.observation[n], reward=timestep.reward[n])
+                observation=timestep.observation[n], reward=timestep.reward[n]
+            )
             future = self._executor.submit(step_fn, bot_timestep)
             self._action_futures.append(future)
 
@@ -706,8 +708,8 @@ OpenSpiel 的核心对象模型围绕**扩展式博弈树（Extensive-Form Game 
 
 ```python
 class ObservationType(enum.Enum):
-    OBSERVATION = 0          # 使用 observation_tensor
-    INFORMATION_STATE = 1    # 使用 information_state_tensor
+    OBSERVATION = 0  # 使用 observation_tensor
+    INFORMATION_STATE = 1  # 使用 information_state_tensor
 ```
 
 #### 3.4.3 Chance Node 与 Simultaneous Move
@@ -736,11 +738,12 @@ def _sample_external_events(self):
 def is_turn_based(self):
     return self._game.get_type().dynamics == pyspiel.GameType.Dynamics.SEQUENTIAL
 
+
 def step(self, actions):
     if self.is_turn_based:
-        self._state.apply_action(actions[0])      # 轮流：1 个动作
+        self._state.apply_action(actions[0])  # 轮流：1 个动作
     else:
-        self._state.apply_actions(actions)         # 同时：N 个动作
+        self._state.apply_actions(actions)  # 同时：N 个动作
 ```
 
 #### 3.4.4 TabularPolicy 与 CFR 算法
@@ -768,7 +771,8 @@ class TabularPolicy(Policy):
 
 ```python
 def _update_regrets(self, state, player):
-    if state.is_terminal(): return state.player_return(player)
+    if state.is_terminal():
+        return state.player_return(player)
     if state.is_chance_node():
         outcome = np.random.choice(*zip(*state.chance_outcomes()))
         return self._update_regrets(state.child(outcome), player)
@@ -878,12 +882,12 @@ def _get_loss(self, group, policy_for_loss, continuous):
         normalize_advantage=False,
     )
     loss_module.set_keys(
-        reward=(group, "reward"),
-        action=(group, "action"),
-        done=(group, "done"),
-        advantage=(group, "advantage"),
-        value_target=(group, "value_target"),
-        value=(group, "state_value"),
+        reward=(group, 'reward'),
+        action=(group, 'action'),
+        done=(group, 'done'),
+        advantage=(group, 'advantage'),
+        value_target=(group, 'value_target'),
+        value=(group, 'state_value'),
     )
     loss_module.make_value_estimator(
         ValueEstimators.GAE, gamma=self.experiment_config.gamma, lmbda=self.lmbda
@@ -901,17 +905,13 @@ def _get_loss(self, group, policy_for_loss, continuous):
 
 ```python
 def _forward(self, tensordict):
-    graph = _batch_from_dense_to_ptg(
-        x=input, edge_index=self.edge_index, pos=pos, vel=vel
-    )
+    graph = _batch_from_dense_to_ptg(x=input, edge_index=self.edge_index, pos=pos, vel=vel)
     forward_gnn_params = {
-        "x": graph.x,
-        "edge_index": graph.edge_index,
-        "edge_attr": graph.edge_attr,
+        'x': graph.x,
+        'edge_index': graph.edge_index,
+        'edge_attr': graph.edge_attr,
     }
-    res = self.gnns[0](**forward_gnn_params).view(
-        *batch_size, self.n_agents, self.output_features
-    )
+    res = self.gnns[0](**forward_gnn_params).view(*batch_size, self.n_agents, self.output_features)
 ```
 
 - 支持 `full`, `empty`, `from_pos` 三种拓扑
@@ -1014,7 +1014,7 @@ class Environment(TorchVectorizedObject):
 VMAS 原生支持 GPU：
 
 ```python
-env = make_env("navigation", num_envs=256, device="cuda")
+env = make_env('navigation', num_envs=256, device='cuda')
 obs = env.reset()  # 所有张量在 CUDA 上
 obs, rews, dones, info = env.step(actions)  # 全程 GPU
 ```
@@ -1062,7 +1062,7 @@ def make_env(..., wrapper=None, ...):
 **锥形视野（Conic FOV）**：
 
 ```python
-def is_position_in_cone(self, agent_id, pos, range="sight_range"):
+def is_position_in_cone(self, agent_id, pos, range='sight_range'):
     distance = self.distance(ally_pos.x, ally_pos.y, pos.x, pos.y)
     if distance > unit_range:
         return False
@@ -1322,7 +1322,7 @@ Nottingham 大学的 [StockMARL](https://github.com/StockMARL) 项目：
 class TradingEnv(AECEnv):
     def __init__(self, trading_pairs: list[TradingPairType], num_agents: int = 10):
         self.exchange = Exchange()
-        self.possible_agents = [f"trader_{i}" for i in range(num_agents)]
+        self.possible_agents = [f'trader_{i}' for i in range(num_agents)]
 
     def reset(self, seed=None, options=None):
         self.exchange.reset()
@@ -1333,9 +1333,9 @@ class TradingEnv(AECEnv):
 
     def observe(self, agent):
         return {
-            "order_book": self.exchange.get_order_book(),
-            "portfolio": self.exchange.get_portfolio(agent),
-            "market_history": self.exchange.get_recent_trades(limit=100),
+            'order_book': self.exchange.get_order_book(),
+            'portfolio': self.exchange.get_portfolio(agent),
+            'market_history': self.exchange.get_recent_trades(limit=100),
         }
 
     def step(self, action):
