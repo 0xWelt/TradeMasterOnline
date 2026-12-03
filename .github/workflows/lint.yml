@@ -21,5 +21,7 @@ jobs:
         with:
           path: ~/.cache/pre-commit
           key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+      # pre-commit is in the dev extra. A fresh `uv run` only installs the
+      # default dependencies, then fails with `Failed to spawn: pre-commit`.
       - name: Run pre-commit checks
-        run: uv run pre-commit run --all-files
+        run: uv run --extra dev --frozen pre-commit run --all-files
