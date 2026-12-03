@@ -8,7 +8,7 @@ authors = [
     {name = "0xWelt", email = "dinghao12601@126.com"}
 ]
 readme = "README.md"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "pydantic>=2.13.0",
@@ -24,7 +24,6 @@ dependencies = [
 dev = [
     "pytest>=8.4.1",
     "pytest-cov>=6.2.1",
-    "ruff>=0.1.0",
     "pre-commit>=4.2.0",
     "pytest-xdist>=3.8.0",
     "pytest-timeout>=2.4.0",
@@ -40,13 +39,7 @@ path = "tmo/__init__.py"
 [tool.hatch.build.targets.wheel]
 packages = ["tmo"]
 
-[tool.hatch.metadata]
-typing-files = ["tmo/typing.py"]
-
 # Linter tools #################################################################
-
-[tool.codespell]
-ignore-words = "docs/spelling_wordlist.txt"
 
 [tool.ruff]
 target-version = "py314"
@@ -157,7 +150,6 @@ extend-safe-fixes = [
     "TRY201",   # verbose-raise
     "UP004",    # useless-object-inheritance
     "UP008",    # super-call-with-parameters
-    "UP038",    # non-pep604-isinstance
     "UP039",    # unnecessary-class-parentheses
 ]
 
@@ -183,7 +175,7 @@ max-statements = 60
 
 [tool.ruff.lint.isort]
 known-first-party = ["tmo"]
-known-local-folder = ["tmo", "examples", "tests"]
+known-local-folder = ["examples", "tests"]
 lines-after-imports = 2
 
 [tool.ruff.lint.flake8-annotations]
