@@ -11,6 +11,9 @@
   "schedule": ["* 0-5 * * 1"],
   "automerge": false,
   "platformAutomerge": false,
+  "pre-commit": {
+    "enabled": true
+  },
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["* 0-5 * * 1"],

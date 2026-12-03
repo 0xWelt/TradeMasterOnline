@@ -8,9 +8,9 @@
 
 ```python
 class Side(StrEnum):
-    HOLD = 'HOLD'   # 观望，不创建订单
-    BUY = 'BUY'     # 买入 base 资产
-    SELL = 'SELL'   # 卖出 base 资产
+    HOLD = 'HOLD'  # 观望，不创建订单
+    BUY = 'BUY'  # 买入 base 资产
+    SELL = 'SELL'  # 卖出 base 资产
 ```
 
 `HOLD` 是动作空间中的 `side=0`，表示该 step 不进行交易。环境收到 `HOLD` 时直接推进到下一 agent，无任何状态变化。
@@ -19,9 +19,9 @@ class Side(StrEnum):
 
 ```python
 class TimeInForce(StrEnum):
-    GTC = 'GTC'   # Good Till Cancelled：一直有效直到取消（默认）
-    IOC = 'IOC'   # Immediate or Cancel：立即成交，剩余取消
-    FOK = 'FOK'   # Fill or Kill：全部成交否则取消
+    GTC = 'GTC'  # Good Till Cancelled：一直有效直到取消（默认）
+    IOC = 'IOC'  # Immediate or Cancel：立即成交，剩余取消
+    FOK = 'FOK'  # Fill or Kill：全部成交否则取消
 ```
 
 MVP 阶段所有订单默认 `GTC`。`IOC` 和 `FOK` 的枚举已定义，但引擎暂未实现其特殊处理逻辑（未来在 `OrderBook.place_order` 中根据 `time_in_force` 字段区分处理）。
@@ -50,14 +50,14 @@ class OrderStatus(StrEnum):
 class Order(BaseModel):
     model_config = {'frozen': True}
 
-    order_id: OrderId       # 全局唯一订单标识
-    agent_id: AgentId       # 下单者标识
-    pair_id: PairId         # 交易对标识（如 BTC/USDT）
-    side: Side              # BUY / SELL
+    order_id: OrderId  # 全局唯一订单标识
+    agent_id: AgentId  # 下单者标识
+    pair_id: PairId  # 交易对标识（如 BTC/USDT）
+    side: Side  # BUY / SELL
     price: float = Field(gt=0)
     quantity: float = Field(gt=0)
     time_in_force: TimeInForce = TimeInForce.GTC
-    stp_mode: str | None = None   # None 表示使用交易对默认值
+    stp_mode: str | None = None  # None 表示使用交易对默认值
     status: OrderStatus = OrderStatus.NEW
     filled_qty: float = 0.0
 ```
@@ -110,9 +110,9 @@ class PriceLevel:
 class OrderBook:
     def __init__(self, pair_id: PairId) -> None:
         self.pair_id = pair_id
-        self._bids: dict[float, PriceLevel] = {}   # 买单队列
-        self._asks: dict[float, PriceLevel] = {}   # 卖单队列
-        self._orders: dict[str, Order] = {}        # order_id 索引
+        self._bids: dict[float, PriceLevel] = {}  # 买单队列
+        self._asks: dict[float, PriceLevel] = {}  # 卖单队列
+        self._orders: dict[str, Order] = {}  # order_id 索引
         self._matcher = Matcher()
 ```
 

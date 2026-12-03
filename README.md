@@ -27,7 +27,7 @@ uv sync --extra dev
 ### Run Tests
 
 ```bash
-uv run pytest
+uv run --extra dev pytest
 ```
 
 ## 📋 Features
@@ -35,9 +35,9 @@ uv run pytest
 - **Multi-Agent Trading Simulation**: Simulate multiple autonomous agents trading in a virtual exchange.
 - **Order Matching Engine**: Price-time priority matching for limit and market orders.
 - **Real-Time Price Discovery**: Dynamic price updates based on executed trades.
-- **Interactive Visualization**: Plotly-based charts for price history and order book analysis.
+- **Interactive Visualization**: Matplotlib-based charts for price history and order book analysis.
 - **Type Safety**: Full type annotations with Pydantic.
-- **Modern Tooling**: Python 3.14, uv, ruff, and Astral's `ty` type checker.
+- **Modern Tooling**: Python 3.14 and uv. Lint, format, and type checking run through pre-commit (ruff and ty), which are not installed as project dependencies.
 
 ## 🏗️ Project Structure
 
@@ -61,18 +61,18 @@ TradeMasterOnline/
 uv sync --extra dev
 
 # Install pre-commit hooks
-uv run pre-commit install
+uv run --extra dev pre-commit install
 ```
 
 ### Commands
 
 | Command | Description |
 |---------|-------------|
-| `uv run pytest` | Run all tests |
-| `uv run pytest --cov` | Run tests with coverage |
-| `uv run ruff format` | Format code |
-| `uv run ruff check --fix` | Fix linting issues |
-| `uv run pre-commit run --all-files` | Run all pre-commit hooks |
+| `uv run --extra dev pytest` | Run all tests |
+| `uv run --extra dev pytest --cov` | Run tests with coverage |
+| `uv run --extra dev pre-commit run ruff-format --all-files` | Format code |
+| `uv run --extra dev pre-commit run ruff-check --all-files` | Fix linting issues |
+| `uv run --extra dev pre-commit run --all-files` | Run all pre-commit hooks |
 
 ## 📄 License
 
@@ -85,4 +85,4 @@ Distributed under the Apache-2.0 License. See [`LICENSE`](./LICENSE) for details
 - Type checking by [ty](https://github.com/astral-sh/ty) — Astral's type checker
 - Testing with [pytest](https://pytest.org/) and [pytest-cov](https://pytest-cov.readthedocs.io/)
 - Data validation with [pydantic](https://docs.pydantic.dev/)
-- Visualization with [plotly](https://plotly.com/python/)
+- Visualization with [matplotlib](https://matplotlib.org/)

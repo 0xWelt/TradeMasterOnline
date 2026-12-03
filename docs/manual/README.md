@@ -25,7 +25,7 @@ TradeMasterOnline 是一个基于 [PettingZoo](https://pettingzoo.farama.org/) A
 - **Pydantic v2**（配置模型与订单数据校验）
 - **PettingZoo**（AEC 多智能体环境接口）
 - **Gymnasium**（spaces 定义）
-- **pytest + ruff + ty**（测试、格式化、类型检查）
+- **pytest**（测试）。格式化、lint 和类型检查走 pre-commit 里的 ruff 与 ty，不把它们装成项目依赖。依赖和 hook 升级由 Renovate 负责。
 
 ## 阅读顺序建议
 

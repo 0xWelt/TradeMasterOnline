@@ -13,8 +13,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: astral-sh/setup-uv@v8.1.0
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       # pytest and its plugins are in the dev extra. A fresh `uv run` only
@@ -22,7 +22,7 @@ jobs:
       - name: Run tests with coverage
         run: uv run --extra dev --frozen pytest -n auto --cov=tmo --cov-report=xml --cov-report=term-missing --junitxml=junit.xml
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v6
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: 0xWelt/TradeMasterOnline

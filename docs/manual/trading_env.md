@@ -50,10 +50,10 @@
 
 ```python
 {
-    'asset_id': 0,        # 交易对索引（离散，0 ~ n_pairs-1）
-    'side': 1,            # 0=HOLD, 1=BUY, 2=SELL（离散）
-    'price': 50000.0,     # 限价（连续 float）
-    'quantity': 0.1,      # 数量（连续 float）
+    'asset_id': 0,  # 交易对索引（离散，0 ~ n_pairs-1）
+    'side': 1,  # 0=HOLD, 1=BUY, 2=SELL（离散）
+    'price': 50000.0,  # 限价（连续 float）
+    'quantity': 0.1,  # 数量（连续 float）
 }
 ```
 
@@ -176,7 +176,7 @@ return available - locked >= qty
 
 ```python
 def _trunc(value: float, precision: int) -> float:
-    factor = 10 ** precision
+    factor = 10**precision
     return int(value * factor) / factor
 ```
 
