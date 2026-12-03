@@ -6,18 +6,17 @@
 git clone git@github.com:0xWelt/TradeMasterOnline.git
 cd TradeMasterOnline
 uv sync --extra dev
-source .venv/bin/activate   # Linux/macOS
-pre-commit install
+uv run --extra dev pre-commit install
 ```
 
-**始终先激活虚拟环境再运行命令**：
+**pytest 和 pre-commit 用 `uv run --extra dev`**。它们在 dev extra 里，默认的 `uv run` 不会安装这个 extra，干净环境里 `uv run pytest` 或 `uv run pre-commit` 会失败。写法与 GitHub Actions 一致。
+
+`uv sync --extra dev` 之后也可以激活虚拟环境，再直接运行 `pytest` 和 `pre-commit`：
 
 ```bash
 source .venv/bin/activate   # Linux/macOS
 # .venv\Scripts\activate    # Windows
 ```
-
-激活后可直接运行 `python`、`pytest`、`pre-commit` 等命令，无需 `uv run` 前缀。
 
 ---
 
@@ -61,14 +60,13 @@ Plan 是写到 `docs/plan/YYYY-MM-DD_<brief_description>.md` 的 **Markdown 文�
 
 ### pre-commit
 
-提交前运行（**必须先激活虚拟环境**）：
+提交前运行：
 
 ```bash
-source .venv/bin/activate
-pre-commit run --all-files
+uv run --extra dev pre-commit run --all-files
 ```
 
-包含 **ruff**（格式化与 lint）和 **ty**（类型检查）。
+包含 **ruff**（格式化与 lint）和 **ty**（类型检查）。二者由 pre-commit hook 提供，不安装为项目依赖。依赖和 hook 的升级由 Renovate 负责。
 
 **ty 类型检查注意事项**：
 
@@ -89,13 +87,11 @@ pre-commit run --all-files
 | `tmo/env/trading_env.py` | `tests/tmo/env/test_trading_env.py` |
 
 ```bash
-source .venv/bin/activate
-
 # 运行测试
-pytest -n auto --import-mode=importlib
+uv run --extra dev pytest -n auto --import-mode=importlib
 
 # 带覆盖率
-pytest -n auto --import-mode=importlib --cov --cov-report=term-missing
+uv run --extra dev pytest -n auto --import-mode=importlib --cov --cov-report=term-missing
 ```
 
 ### 文档风格

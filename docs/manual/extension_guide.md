@@ -283,16 +283,14 @@ def test_new_feature() -> None:
 ### 运行测试
 
 ```bash
-source .venv/bin/activate
-
-# 运行全部测试
-pytest -n auto --import-mode=importlib
+# 干净环境也要带上 dev extra，与 GitHub Actions 一致
+uv run --extra dev pytest -n auto --import-mode=importlib
 
 # 带覆盖率
-pytest -n auto --import-mode=importlib --cov --cov-report=term-missing
+uv run --extra dev pytest -n auto --import-mode=importlib --cov --cov-report=term-missing
 
-# 提交前检查
-pre-commit run --all-files
+# 提交前检查（ruff 与 ty 由 pre-commit hook 运行）
+uv run --extra dev pre-commit run --all-files
 ```
 
 ### 资产守恒不变量

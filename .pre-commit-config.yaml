@@ -1,8 +1,4 @@
 default_stages: [pre-commit, pre-push, manual]
-# ty-pre-commit runs `uv check`, which needs network. pre-commit.ci disables
-# network while hooks run, so skip ty there. GitHub Actions still runs it.
-ci:
-  skip: [ty]
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
