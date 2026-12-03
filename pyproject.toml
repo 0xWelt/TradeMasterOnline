@@ -226,7 +226,7 @@ exclude = [
 [tool.ty.rules]
 # Treat missing-attribute (formerly unresolved-attribute) as a warning to reduce
 # noise from platform-specific modules (e.g. winreg on Linux) and third-party
-# C extensions during beta. ty 1.0 renamed the rule and exits non-zero on the
+# C extensions. ty 1.0 renamed the rule and exits non-zero on the
 # rename warning, which fails the pre-commit hook.
 missing-attribute = "warn"
 # Ban invalid / unused type-ignore comments.
