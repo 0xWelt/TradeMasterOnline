@@ -1,0 +1,37 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(chore)",
+    ":semanticCommitScope(deps)",
+    ":disableDependencyDashboard"
+  ],
+  "timezone": "Asia/Shanghai",
+  "schedule": ["* 0-5 * * 1"],
+  "automerge": false,
+  "platformAutomerge": false,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 0-5 * * 1"],
+    "automerge": false
+  },
+  "packageRules": [
+    {
+      "description": "每周把所有非 major 更新合成一个 PR，不自动合入",
+      "matchPackageNames": ["*"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-non-major",
+      "automerge": false
+    },
+    {
+      "description": "major 更新单独一个分组 PR，需人工审核",
+      "matchPackageNames": ["*"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "all major dependencies",
+      "groupSlug": "all-major",
+      "automerge": false
+    }
+  ]
+}

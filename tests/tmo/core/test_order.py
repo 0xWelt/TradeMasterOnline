@@ -71,7 +71,7 @@ class TestOrder:
             quantity=1.0,
         )
         with pytest.raises(ValueError, match='frozen'):
-            order.price = 200.0  # type: ignore[misc]
+            order.price = 200.0  # ty: ignore[invalid-assignment]
 
 
 class TestTrade:
