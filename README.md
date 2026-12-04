@@ -70,6 +70,10 @@ uv run --extra dev pre-commit install
 | `uv run --extra dev pre-commit run ruff-check --all-files` | Fix linting issues |
 | `uv run --extra dev pre-commit run --all-files` | Run all pre-commit hooks |
 
+## Repo Status
+
+![Alt](https://repobeats.axiom.co/api/embed/56df85e64e1fb4c11ca758175f9a4ed087f28e09.svg "Repobeats analytics image")
+
 ## Contributors
 
 This project exists thanks to all the people who contribute.
