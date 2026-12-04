@@ -1,6 +1,7 @@
 junit.xml
 .DS_Store
 .mcp.json
+.worktrees/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

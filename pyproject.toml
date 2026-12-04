@@ -203,16 +203,6 @@ markers = [
 [tool.ty.environment]
 python-version = "3.14"
 
-[tool.ty.src]
-exclude = [
-    ".venv/**",
-    "dist/**",
-    "build/**",
-    ".git/**",
-    ".pytest_cache/**",
-    ".ruff_cache/**",
-]
-
 [tool.ty.rules]
 # Ban invalid / unused type-ignore comments.
 unused-type-ignore-comment = "error"
