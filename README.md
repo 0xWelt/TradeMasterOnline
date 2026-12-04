@@ -1,19 +1,17 @@
 # TradeMasterOnline
 
+[![GitHub stars](https://img.shields.io/github/stars/0xWelt/TradeMasterOnline?style=social)](https://github.com/0xWelt/TradeMasterOnline)
+[![GitHub forks](https://img.shields.io/github/forks/0xWelt/TradeMasterOnline?style=social)](https://github.com/0xWelt/TradeMasterOnline/fork)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-lightgrey.svg)](https://github.com/0xWelt/TradeMasterOnline/blob/main/LICENSE)
 [![CI](https://github.com/0xWelt/TradeMasterOnline/workflows/Pytest/badge.svg)](https://github.com/0xWelt/TradeMasterOnline/actions)
 [![codecov](https://codecov.io/gh/0xWelt/TradeMasterOnline/branch/main/graph/badge.svg?token=codecov-umbrella)](https://codecov.io/gh/0xWelt/TradeMasterOnline)
-[![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](https://www.python.org/downloads/)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/0xWelt/TradeMasterOnline/blob/main/LICENSE)
-[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
-[![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 
-A multi-agent trading simulation game.
+A multi-agent trading simulation environment based on the PettingZoo AEC API, for MARL research. Environment only, without training algorithms.
 
 ## 🚀 Quick Start
 
 ### Requirements
 
-- Python 3.14
 - [uv](https://github.com/astral-sh/uv) package manager
 
 ### Installation
@@ -32,12 +30,10 @@ uv run --extra dev pytest
 
 ## 📋 Features
 
-- **Multi-Agent Trading Simulation**: Simulate multiple autonomous agents trading in a virtual exchange.
-- **Order Matching Engine**: Price-time priority matching for limit and market orders.
-- **Real-Time Price Discovery**: Dynamic price updates based on executed trades.
-- **Interactive Visualization**: Matplotlib-based charts for price history and order book analysis.
-- **Type Safety**: Full type annotations with Pydantic.
-- **Modern Tooling**: Python 3.14 and uv. Lint, format, and type checking run through pre-commit (ruff and ty), which are not installed as project dependencies.
+- **Multi-Agent Trading Simulation**: Multiple agents act in turn through the PettingZoo AEC API and trade on a simulated limit-order market.
+- **Order Matching Engine**: Price-time priority matching for limit orders.
+- **Price Discovery**: Each base asset's price updates to the latest executed trade.
+- **Example Charts**: `examples/random_agents.py` uses Matplotlib's Agg backend and `savefig` to save static charts of each pair's price curve and each agent's equity curve.
 
 ## 🏗️ Project Structure
 
@@ -74,15 +70,18 @@ uv run --extra dev pre-commit install
 | `uv run --extra dev pre-commit run ruff-check --all-files` | Fix linting issues |
 | `uv run --extra dev pre-commit run --all-files` | Run all pre-commit hooks |
 
+## Contributors
+
+This project exists thanks to all the people who contribute.
+
+<a href="https://github.com/0xWelt/TradeMasterOnline/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=0xWelt/TradeMasterOnline" />
+</a>
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=0xWelt/TradeMasterOnline&type=Date)](https://star-history.com/#0xWelt/TradeMasterOnline&Date)
+
 ## 📄 License
 
 Distributed under the Apache-2.0 License. See [`LICENSE`](./LICENSE) for details.
-
-## 🤝 Acknowledgments
-
-- Built with [uv](https://github.com/astral-sh/uv) — Python package manager
-- Code style by [ruff](https://github.com/astral-sh/ruff) — Fast Python linter
-- Type checking by [ty](https://github.com/astral-sh/ty) — Astral's type checker
-- Testing with [pytest](https://pytest.org/) and [pytest-cov](https://pytest-cov.readthedocs.io/)
-- Data validation with [pydantic](https://docs.pydantic.dev/)
-- Visualization with [matplotlib](https://matplotlib.org/)

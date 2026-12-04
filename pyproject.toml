@@ -1,7 +1,7 @@
 [project]
 name = "trademaster-online"
 dynamic = ["version"]
-description = "A multi-agent trading simulation game"
+description = "A multi-agent trading simulation environment based on the PettingZoo AEC API, for MARL research. Environment only, without training algorithms."
 authors = [
     {name = "0xWelt", email = "dinghao12601@126.com"}
 ]
