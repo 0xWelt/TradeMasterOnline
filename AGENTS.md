@@ -1,5 +1,15 @@
 # Agent Guidelines
 
+## 公共约定
+
+- 约定式提交（Conventional Commits），格式为 `type(scope): 描述`，描述可以用中文。commit 和 PR 标题都用这个格式。
+- 每个任务在仓库根目录的 `.worktrees/` 下用独立 worktree，自包含，项目相关内容写在仓库内。
+- 从分支开 PR，并请 review。
+- 合并使用 squash and merge，并删除分支。
+- 行宽统一为 100，作为个人风格。
+
+---
+
 ## 环境准备
 
 ```bash

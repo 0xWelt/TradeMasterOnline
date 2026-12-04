@@ -9,31 +9,37 @@
   ],
   "timezone": "Asia/Shanghai",
   "schedule": ["* 0-5 * * 1"],
-  "automerge": false,
-  "platformAutomerge": false,
+  "rebaseWhen": "behind-base-branch",
+  "automerge": true,
+  "automergeType": "pr",
+  "automergeStrategy": "squash",
+  "platformAutomerge": true,
+  "internalChecksFilter": "strict",
   "pre-commit": {
     "enabled": true
   },
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["* 0-5 * * 1"],
-    "automerge": false
+    "automerge": true
   },
   "packageRules": [
     {
-      "description": "每周把所有非 major 更新合成一个 PR，不自动合入",
+      "description": "Group all non-major updates into a single PR each week and automerge it",
       "matchPackageNames": ["*"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "groupName": "all non-major dependencies",
       "groupSlug": "all-non-major",
-      "automerge": false
+      "schedule": ["* 0-5 * * 1"],
+      "automerge": true
     },
     {
-      "description": "major 更新单独一个分组 PR，需人工审核",
+      "description": "Open a PR for major updates at any time; do not automerge, and squash after human review",
       "matchPackageNames": ["*"],
       "matchUpdateTypes": ["major"],
       "groupName": "all major dependencies",
       "groupSlug": "all-major",
+      "schedule": ["at any time"],
       "automerge": false
     }
   ]
