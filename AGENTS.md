@@ -3,7 +3,9 @@
 ## 公共约定
 
 - 约定式提交（Conventional Commits），格式为 `type(scope): 描述`，描述可以用中文。commit 和 PR 标题都用这个格式。
-- 每个任务在仓库根目录的 `.worktrees/` 下用独立 worktree，自包含，项目相关内容写在仓库内。
+- 工作区按运行环境选，项目相关内容写在仓库内：
+  - Grok Bot 把实现、修复、重构和调查代码行为交给 Grok Build cloud agent。读一个文件、看 PR 或 diff、合并，留在对话里用远程工具完成。必须在某台具体机器上跑的工作，就在那台机器上做。
+  - Cursor 等本地 coding agent 在仓库根目录的 `.worktrees/` 下为每个任务开独立 worktree，自包含。`.worktrees/` 加入仓库的 `.gitignore`。
 - 从分支开 PR，并请 review。
 - 合并使用 squash and merge，并删除分支。
 - 行宽统一为 100，作为个人风格。
