@@ -25,6 +25,19 @@
   },
   "packageRules": [
     {
+      "description": "Python runtime (.python-version via pyenv) follows version-selection.md and is adjusted by hand together with requires-python and tool target versions",
+      "matchManagers": ["pyenv"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["python"],
+      "enabled": false
+    },
+    {
+      "description": "requires-python (pep621) follows version-selection.md and is adjusted by hand together with .python-version and tool target versions",
+      "matchManagers": ["pep621"],
+      "matchDepNames": ["python"],
+      "enabled": false
+    },
+    {
       "description": "Group all non-major updates into a single PR each week and automerge it",
       "matchPackageNames": ["*"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
