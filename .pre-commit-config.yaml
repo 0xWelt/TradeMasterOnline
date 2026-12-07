@@ -23,7 +23,7 @@ repos:
         args: [--fix, --exit-non-zero-on-fix]
       - id: ruff-format
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: v1.0.0
+    rev: v1.2.0
     hooks:
       - id: ty
         # Do not set pass_filenames: uv check rejects positional paths.
