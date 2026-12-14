@@ -47,7 +47,7 @@
       "automerge": true
     },
     {
-      "description": "Open a PR for major updates at any time; do not automerge, and squash after human review",
+      "description": "Open a PR for major updates at any time; do not automerge, and squash after steward review",
       "matchPackageNames": ["*"],
       "matchUpdateTypes": ["major"],
       "groupName": "all major dependencies",
